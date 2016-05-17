@@ -16,7 +16,7 @@ and
 \<item\> \<user\>:\<rating\> \<user\>:\<rating\> ...  
 This is useful for farther efficient processing.
 
-Example of commands:  
+Examples of commands:  
 ```
 java -Xmx7G -jar ysda-bigdata-als-tool.jar \
     -input data/MovieLensDataset/data.csv \
@@ -34,5 +34,34 @@ java -jar ysda-bigdata-als-tool.jar \
 ```
 
 #### Factorization
+This operation is used to prepare factorization model using ALS algorithm and save it into file.  
+On each iteration utility counts MSE for train data and measures time spent on iteration.  
+Factorization can be run in local mode (single or multiple threads) or using Spark.  
+Examples of commands:  
+```
+java -jar ysda-bigdata-als-tool.jar \
+    -input data/MovieLensDataset/preprocess/matrix.dat \
+    -t-input data/MovieLensDataset/preprocess/transposed-matrix.dat \
+    -k 20 \
+    --lambda 0.01 \
+    -output data/MovieLensDataset/local-als.model \
+    --factorize \
+    --workers 2 \
+    >>out/ml-dataset-factorize.txt
+```
+```
+java -Xmx4G -jar ysda-bigdata-als-tool.jar \
+    -input data/MillionSongDataset/data.csv \
+    --separator "\t" \
+    -k 20 \
+    --lambda 0.01 \
+    -output data/MillionSongDataset/spark-als.model \
+    --factorize \
+    --spark \
+    --master "local[4]"
+    >>out/ms-dataset-factorize.txt
+```
+Results of some experiments are shown on the figures below:
+
 
 #### Ratings prediction
