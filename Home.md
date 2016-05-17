@@ -61,7 +61,10 @@ java -Xmx4G -jar ysda-bigdata-als-tool.jar \
     --master "local[4]"
     >>out/ms-dataset-factorize.txt
 ```
-Results of some experiments are shown on the figures below:
-
+Results of some experiments are shown on the figures below:  
+[[img/img0.png]]  
+[[img/img1.png]]  
+[[img/img2.png]]  
+[[img/img3.png]]  
 
 #### Ratings prediction
