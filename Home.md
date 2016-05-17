@@ -9,7 +9,7 @@ Welcome to the ysda-bigdata-als-tool wiki!
 
 #### Preprocessing
 This operation is needed to transform initial data in format  
-\<user\>\<separator\>\<item\>\<separator\>\<rating\>\n  
+\<user\>\<separator\>\<item\>\<separator\>\<rating\>  
 into 2 files in format  
 \<user\> \<item\>:\<rating\> \<item\>:\<rating\> ...  
 and  
@@ -68,3 +68,30 @@ Results of some experiments are shown on the figures below:
 [[img/img3.png]]  
 
 #### Ratings prediction
+This operation is used to compute ratings for given pairs of users and items using saved model.  
+Utility loads model, reads input file in format  
+\<user\>\<separator\>\<item\>  
+uses model to compute ratings and writes results into output file in format  
+\<user\>\t\<item\>\t\<rating\>  
+
+Examples of commands:  
+```
+java -jar ysda-bigdata-als-tool.jar \
+    -input data/MillionSongDataset/data.csv \
+    -output data/MillionSongDataset/local-ratings.csv \
+    -model data/MillionSongDataset/local-als.model \
+    --separator "\t" \
+    --ratings \
+    >>out/ms-dataset-ratings.txt
+```
+```
+java -jar ysda-bigdata-als-tool.jar \
+    -input data/MovieLensDataset/data.csv \
+    -output data/MovieLensDataset/spark-ratings \
+    -model data/MovieLensDataset/local-als.model \
+    --separator "," \
+    --spark \
+    --ratings \
+    --master "local[3]" \
+    >>out/ml-dataset-ratings.txt
+```
